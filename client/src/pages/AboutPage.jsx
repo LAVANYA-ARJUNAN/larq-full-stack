@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Cpu, Globe2, Sparkles } from 'lucide-react';
+import Reveal from '../components/Reveal';
 
 const MILESTONES = [
   {
@@ -153,16 +154,18 @@ const AboutPage = () => {
           </div>
 
           <div className="grid-4">
-            {MILESTONES.map((m) => (
-              <div key={m.year} className="panel-card" style={{ padding: '26px' }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '10px' }}>
-                  {m.year}
+            {MILESTONES.map((m, idx) => (
+              <Reveal key={m.year} delay={idx * 75}>
+                <div className="panel-card" style={{ padding: '26px', height: '100%' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '10px' }}>
+                    {m.year}
+                  </div>
+                  <h3 style={{ fontWeight: 600, fontSize: '1.05rem', marginBottom: '8px' }}>{m.title}</h3>
+                  <p className="text-secondary" style={{ fontSize: '0.88rem', lineHeight: 1.65 }}>
+                    {m.desc}
+                  </p>
                 </div>
-                <h3 style={{ fontWeight: 600, fontSize: '1.05rem', marginBottom: '8px' }}>{m.title}</h3>
-                <p className="text-secondary" style={{ fontSize: '0.88rem', lineHeight: 1.65 }}>
-                  {m.desc}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

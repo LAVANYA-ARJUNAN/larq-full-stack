@@ -33,7 +33,7 @@ const ProductCard = ({ product }) => {
     <>
       <article className="product-card">
         <Link to={`/products/${product._id}`} className="product-card-media">
-          <img src={activeImage} alt={product.name} loading="lazy" />
+          <img key={activeImage} src={activeImage} alt={product.name} loading="lazy" className="stage-swap" />
 
           {outOfStock ? (
             <span className="product-card-badge" style={{ background: '#7f1d1d', color: '#ffffff' }}>

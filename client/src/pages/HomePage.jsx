@@ -14,6 +14,7 @@ import {
 import { fetchProducts } from '../services/productService';
 import ProductCard from '../components/ProductCard';
 import LoadingSpinner from '../components/LoadingSpinner';
+import Reveal from '../components/Reveal';
 import useCart from '../hooks/useCart';
 import useSettings from '../hooks/useSettings';
 import { formatCurrency } from '../utils/formatCurrency';
@@ -268,7 +269,12 @@ const HomePage = () => {
 
           <div className="hero-visual-card">
             <div className={`hero-visual-stage ${activeHero.isCover ? 'is-cover' : ''}`}>
-              <img src={activeHero.image} alt={activeHero.caption} />
+              <img
+                key={activeHero.id}
+                src={activeHero.image}
+                alt={activeHero.caption}
+                className={`stage-swap ${activeHero.isCover ? '' : 'hero-float-img'}`}
+              />
             </div>
             <div className="hero-visual-bar">
               <div>
@@ -286,15 +292,17 @@ const HomePage = () => {
       {/* Bento Collections (Full Uncropped Product Photography) */}
       <section className="section">
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px', marginBottom: '34px', flexWrap: 'wrap' }}>
-            <div>
-              <span className="eyebrow">Collections</span>
-              <h2 className="heading-lg">Designed for every hydration ritual</h2>
+          <Reveal>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px', marginBottom: '34px', flexWrap: 'wrap' }}>
+              <div>
+                <span className="eyebrow">Collections</span>
+                <h2 className="heading-lg">Designed for every hydration ritual</h2>
+              </div>
+              <Link to="/shop" className="btn btn-outline btn-sm">
+                View All Hardware <ArrowRight size={14} />
+              </Link>
             </div>
-            <Link to="/shop" className="btn btn-outline btn-sm">
-              View All Hardware <ArrowRight size={14} />
-            </Link>
-          </div>
+          </Reveal>
 
           <div className="bento-grid">
             <Link
@@ -421,8 +429,10 @@ const HomePage = () => {
             <LoadingSpinner label="Loading featured vessels..." />
           ) : (
             <div className="grid-4">
-              {featured.map((product) => (
-                <ProductCard key={product._id} product={product} />
+              {featured.map((product, idx) => (
+                <Reveal key={product._id} delay={idx * 70}>
+                  <ProductCard product={product} />
+                </Reveal>
               ))}
             </div>
           )}
@@ -465,7 +475,7 @@ const HomePage = () => {
             </div>
 
             <div className="tech-visual-frame">
-              <img src={activeTech.image} alt={activeTech.title} />
+              <img key={activeTech.id} src={activeTech.image} alt={activeTech.title} className="stage-swap" />
               <div className="tech-visual-caption">
                 <div>
                   <div style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#a1a1aa' }}>
@@ -483,7 +493,8 @@ const HomePage = () => {
           </div>
 
           {/* Interactive UV-C Cycle Simulator */}
-          <div className="uv-sim-card">
+          <Reveal>
+            <div className={`uv-sim-card ${simRunning ? 'is-running' : ''}`}>
             <div className="uv-ring-wrap">
               <svg width="132" height="132" viewBox="0 0 132 132" style={{ transform: 'rotate(-90deg)' }}>
                 <circle
@@ -555,6 +566,7 @@ const HomePage = () => {
               </button>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -590,7 +602,7 @@ const HomePage = () => {
             </div>
 
             {recommendedProduct ? (
-              <div className="finder-result-card">
+              <div key={recommendedProduct._id} className="finder-result-card stage-swap">
                 <Link to={`/products/${recommendedProduct._id}`} className="finder-result-thumb">
                   <img
                     src={recommendedProduct.images?.[0] || '/images/bottle-obsidian.jpg'}
@@ -646,8 +658,10 @@ const HomePage = () => {
             <LoadingSpinner label="Loading best sellers..." />
           ) : (
             <div className="grid-4">
-              {bestSellers.map((product) => (
-                <ProductCard key={product._id} product={product} />
+              {bestSellers.map((product, idx) => (
+                <Reveal key={product._id} delay={idx * 70}>
+                  <ProductCard product={product} />
+                </Reveal>
               ))}
             </div>
           )}
@@ -711,14 +725,16 @@ const HomePage = () => {
           </div>
 
           <div className="grid-3">
-            {TESTIMONIALS.map((item) => (
-              <div key={item.author} className="testimonial-card">
-                <p style={{ fontSize: '1rem', lineHeight: 1.72 }}>“{item.quote}”</p>
-                <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '14px' }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{item.author}</div>
-                  <div className="text-muted" style={{ fontSize: '0.82rem' }}>{item.role}</div>
+            {TESTIMONIALS.map((item, idx) => (
+              <Reveal key={item.author} delay={idx * 80}>
+                <div className="testimonial-card" style={{ height: '100%' }}>
+                  <p style={{ fontSize: '1rem', lineHeight: 1.72 }}>“{item.quote}”</p>
+                  <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '14px' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{item.author}</div>
+                    <div className="text-muted" style={{ fontSize: '0.82rem' }}>{item.role}</div>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

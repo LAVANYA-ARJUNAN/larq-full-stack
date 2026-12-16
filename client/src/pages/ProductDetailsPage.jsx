@@ -16,6 +16,7 @@ import {
 import { fetchProductById } from '../services/productService';
 import ProductCard from '../components/ProductCard';
 import LoadingSpinner from '../components/LoadingSpinner';
+import Reveal from '../components/Reveal';
 import useCart from '../hooks/useCart';
 import useSettings from '../hooks/useSettings';
 import { formatCurrency, getColorHex } from '../utils/formatCurrency';
@@ -99,7 +100,12 @@ const ProductDetailsPage = () => {
           <div className="pdp-grid">
             <div className="pdp-gallery">
               <div className="pdp-main-image">
-                <img src={selectedImage || product.images?.[0]} alt={product.name} />
+                <img
+                  key={selectedImage || product.images?.[0]}
+                  src={selectedImage || product.images?.[0]}
+                  alt={product.name}
+                  className="stage-swap"
+                />
               </div>
 
               {product.images?.length > 1 && (
@@ -382,8 +388,10 @@ const ProductDetailsPage = () => {
             <span className="eyebrow">Complete Your Kit</span>
             <h2 className="heading-lg" style={{ marginBottom: '32px' }}>Related Products</h2>
             <div className="grid-4">
-              {relatedProducts.map((rel) => (
-                <ProductCard key={rel._id} product={rel} />
+              {relatedProducts.map((rel, idx) => (
+                <Reveal key={rel._id} delay={idx * 70}>
+                  <ProductCard product={rel} />
+                </Reveal>
               ))}
             </div>
           </div>

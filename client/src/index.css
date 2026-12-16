@@ -1734,6 +1734,188 @@ ol {
   }
 }
 
+/* Advanced Motion & Hardware Micro-Animations */
+@keyframes uvPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.75), 0 0 0 0 rgba(56, 189, 248, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(56, 189, 248, 1), 0 0 0 6px rgba(56, 189, 248, 0);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageSwap {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawerSlide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uvHaloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.uv-dot {
+  animation: uvPulse 2.4s ease-in-out infinite;
+}
+
+.page-transition {
+  animation: pageEnter 0.42s var(--ease) both;
+}
+
+.stage-swap {
+  animation: stageSwap 0.45s var(--ease) both;
+}
+
+.hero-float-img {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.drawer-backdrop {
+  animation: backdropFade 0.22s ease both;
+}
+
+.drawer-panel {
+  animation: drawerSlide 0.32s var(--ease) both;
+}
+
+.modal-backdrop {
+  animation: backdropFade 0.2s ease both;
+}
+
+.modal-content {
+  animation: modalPop 0.28s var(--ease) both;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.bento-card svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.bento-card:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.uv-sim-card.is-running .uv-ring-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(56, 189, 248, 0.55);
+  animation: uvHaloSpin 6s linear infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translateY(24px);
+}
+
+.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal-scale {
+  transform: scale(0.96);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-dot,
+  .page-transition,
+  .stage-swap,
+  .hero-float-img,
+  .drawer-backdrop,
+  .drawer-panel,
+  .modal-backdrop,
+  .modal-content,
+  .uv-sim-card.is-running .uv-ring-wrap::before {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .container {

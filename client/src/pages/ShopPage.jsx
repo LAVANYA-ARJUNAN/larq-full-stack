@@ -14,6 +14,7 @@ import {
 import { fetchProducts } from '../services/productService';
 import ProductCard from '../components/ProductCard';
 import LoadingSpinner from '../components/LoadingSpinner';
+import Reveal from '../components/Reveal';
 import useDebounce from '../hooks/useDebounce';
 import useSettings from '../hooks/useSettings';
 import { formatCurrency } from '../utils/formatCurrency';
@@ -350,8 +351,10 @@ const ShopPage = () => {
           ) : (
             <>
               <div className={gridCols === 3 ? 'grid-3' : 'grid-4'}>
-                {products.map((product) => (
-                  <ProductCard key={product._id} product={product} />
+                {products.map((product, idx) => (
+                  <Reveal key={product._id} delay={(idx % 4) * 60}>
+                    <ProductCard product={product} />
+                  </Reveal>
                 ))}
               </div>
 
