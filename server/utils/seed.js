@@ -16,7 +16,7 @@ const sampleProducts = [
     colors: ['Obsidian Black', 'Alabaster White', 'Brushed Slate'],
     stock: 34,
     featured: true,
-    bestSeller: true,
+    bestSeller: false,
     popularity: 98,
     specifications: {
       Capacity: '500 ml / 17 oz',
@@ -38,7 +38,7 @@ const sampleProducts = [
     colors: ['Alabaster White', 'Obsidian Black'],
     stock: 22,
     featured: true,
-    bestSeller: true,
+    bestSeller: false,
     popularity: 92,
     specifications: {
       Capacity: '740 ml / 25 oz',
@@ -60,7 +60,7 @@ const sampleProducts = [
     colors: ['Obsidian Black', 'Alabaster White'],
     stock: 18,
     featured: true,
-    bestSeller: true,
+    bestSeller: false,
     popularity: 95,
     specifications: {
       Capacity: '1.9 L / 8 Cups',
@@ -126,7 +126,7 @@ const sampleProducts = [
     colors: ['Alabaster White', 'Obsidian Black'],
     stock: 9,
     featured: false,
-    bestSeller: false,
+    bestSeller: true,
     popularity: 73,
     specifications: {
       Capacity: '950 ml / 32 oz',
@@ -167,7 +167,7 @@ const sampleProducts = [
     colors: ['Obsidian Black', 'Stone Gray'],
     stock: 60,
     featured: false,
-    bestSeller: false,
+    bestSeller: true,
     popularity: 76,
     specifications: {
       Fit: '500 ml & 740 ml AERA Bottles',
@@ -188,7 +188,14 @@ const seedProducts = async () => {
       for (const item of sampleProducts) {
         await Product.findOneAndUpdate(
           { name: item.name },
-          { $set: { images: item.images, colors: item.colors } },
+          {
+            $set: {
+              images: item.images,
+              colors: item.colors,
+              featured: item.featured,
+              bestSeller: item.bestSeller,
+            },
+          },
           { upsert: true }
         );
       }
