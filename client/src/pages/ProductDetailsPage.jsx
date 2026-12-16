@@ -55,7 +55,6 @@ const ProductDetailsPage = () => {
       }
     };
     loadProduct();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
 
   if (loading) return <LoadingSpinner label="Loading product specifications..." />;

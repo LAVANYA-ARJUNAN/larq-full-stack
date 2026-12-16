@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
+import ScrollToTop from './components/ScrollToTop';
 
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
@@ -26,7 +27,9 @@ import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 
 const App = () => {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       {/* Customer Storefront Routes */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
@@ -99,6 +102,7 @@ const App = () => {
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 };
 
