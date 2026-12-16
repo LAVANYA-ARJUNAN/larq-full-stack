@@ -22,19 +22,47 @@ const app = express();
 // Security headers
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
-// CORS configuration
+// CORS configuration (normalizes trailing slashes & supports Vercel preview URLs for configured project)
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const isOriginAllowed = (origin) => {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, '');
+  if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+    return true;
+  }
+
+  for (const allowed of allowedOrigins) {
+    if (allowed.includes('*')) {
+      const regex = new RegExp(
+        '^' + allowed.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'
+      );
+      if (regex.test(normalized)) return true;
+    }
+
+    // Allow Vercel preview URLs for the same Vercel project (e.g. https://<project>-<hash>-<team>.vercel.app)
+    const vercelMatch = allowed.match(/^https:\/\/([a-z0-9-]+)\.vercel\.app$/i);
+    if (vercelMatch) {
+      const slug = vercelMatch[1];
+      if (new RegExp(`^https://${slug}(-[a-z0-9-]+)*\\.vercel\\.app$`, 'i').test(normalized)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+};
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (isOriginAllowed(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Not allowed by CORS'));
+      return callback(new Error(`Not allowed by CORS: ${origin}`));
     },
     credentials: true,
   })
