@@ -48,7 +48,7 @@ const LoginPage = () => {
   return (
     <div className="auth-split">
       <div className="auth-visual">
-        <img src="/images/hero-banner.jpg" alt="AERA Hydration Vessel" />
+        <img src="/images/auth-editorial.jpg" alt="AERA Hydration Vessel in dark water ripples" style={{ objectPosition: 'center' }} />
         <div className="auth-visual-content">
           <span className="eyebrow" style={{ color: '#e4e4e7' }}>
             <span className="uv-dot" /> AERA Member Access

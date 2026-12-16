@@ -75,8 +75,8 @@ const AboutPage = () => {
         <div className="container grid-2" style={{ gap: '56px', alignItems: 'center' }}>
           <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--border-light)', aspectRatio: '16 / 10', background: 'var(--bg-surface)' }}>
             <img
-              src="/images/hero-banner.jpg"
-              alt="AERA minimalist industrial design"
+              src="/images/about-editorial.jpg"
+              alt="AERA sunlit Scandinavian studio carafe"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>

@@ -62,7 +62,7 @@ const RegisterPage = () => {
   return (
     <div className="auth-split">
       <div className="auth-visual">
-        <img src="/images/hero-banner.jpg" alt="AERA Hydration Collection" />
+        <img src="/images/about-editorial.jpg" alt="AERA Hydration Studio" style={{ objectPosition: 'center' }} />
         <div className="auth-visual-content">
           <span className="eyebrow" style={{ color: '#e4e4e7' }}>
             <span className="uv-dot" /> Join AERA

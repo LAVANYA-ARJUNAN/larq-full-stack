@@ -77,7 +77,7 @@ const sampleProducts = [
     description:
       'Built for fast-moving commutes and international travel, the AERA Trail Filter Bottle uses a low-pressure nano-fiber straw filter that traps particulates, chlorine, and odors on every sip—saving hundreds of single-use plastic bottles every year.',
     price: 68,
-    images: ['/images/bottle-obsidian.jpg', '/images/bottle-pro-slate.jpg'],
+    images: ['/images/trail-filter-bottle.jpg', '/images/trail-filter-stone.jpg'],
     category: 'Self-Cleaning Bottles',
     colors: ['Obsidian Black', 'Stone Gray'],
     stock: 42,
@@ -121,7 +121,7 @@ const sampleProducts = [
     description:
       'Designed to elevate workspaces and dining tables, the AERA Desk Carafe pairs a weighted matte base with a precision drip-free spout and triple-insulated core.',
     price: 78,
-    images: ['/images/pitcher-alabaster.jpg', '/images/pitcher-pure.jpg'],
+    images: ['/images/desk-carafe.jpg', '/images/desk-carafe-obsidian.jpg'],
     category: 'Insulated Drinkware',
     colors: ['Alabaster White', 'Obsidian Black'],
     stock: 9,
@@ -142,7 +142,7 @@ const sampleProducts = [
     description:
       'Maintain peak filtration performance with genuine AERA Nano Zero replacement cartridges. Independently lab tested to reduce lead, PFOA/PFOS, chlorine, and microplastics while preserving healthy trace minerals.',
     price: 38,
-    images: ['/images/filter-sleeve.svg'],
+    images: ['/images/nano-filter-pack.jpg'],
     category: 'Filters & Accessories',
     colors: ['Pure White'],
     stock: 85,
@@ -162,7 +162,7 @@ const sampleProducts = [
     description:
       'Protect your bottle finish on daily commutes and hikes. Crafted from 100% recycled ocean-bound woven nylon with a soft microfiber lining and modular strap mount.',
     price: 29,
-    images: ['/images/filter-sleeve.svg', '/images/filter-sleeve-stone.svg'],
+    images: ['/images/travel-sleeve.jpg', '/images/travel-sleeve-stone.jpg'],
     category: 'Filters & Accessories',
     colors: ['Obsidian Black', 'Stone Gray'],
     stock: 60,

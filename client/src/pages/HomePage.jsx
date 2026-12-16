@@ -63,7 +63,7 @@ const TECH_PILLARS = [
     title: '280nm PureVis™ UV-C Sanitization',
     summary:
       'Hospital-grade UV-C LED emitters activate every two hours to neutralize up to 99.99% of odor-causing bacteria and bio-contaminants inside the vessel.',
-    image: '/images/bottle-obsidian.jpg',
+    image: '/images/bottle-pro-slate.jpg',
     metric: '60 sec',
     metricLabel: 'Complete optical cycle',
   },
@@ -73,7 +73,7 @@ const TECH_PILLARS = [
     title: 'Nano Zero Dual-Stage Filtration',
     summary:
       'Activated carbon and ion-exchange cartridges actively reduce PFAS, chlorine, lead, and microplastics while preserving beneficial trace minerals.',
-    image: '/images/pitcher-pure.jpg',
+    image: '/images/nano-filter-pack.jpg',
     metric: '150 L',
     metricLabel: 'Certified filter capacity',
   },
@@ -83,7 +83,7 @@ const TECH_PILLARS = [
     title: 'Copper-Lined Vacuum Insulation',
     summary:
       'Double-wall 18/8 medical-grade stainless steel with an internal copper thermal shield maintains icy cold temperatures for 24 hours with zero condensation.',
-    image: '/images/bottle-alabaster.jpg',
+    image: '/images/bottle-studio-obsidian.jpg',
     metric: '24 hrs',
     metricLabel: 'Cold thermal retention',
   },
@@ -322,7 +322,7 @@ const HomePage = () => {
                 </span>
               </div>
               <div className="bento-card-media">
-                <img src="/images/bottle-obsidian.jpg" alt="Self-Cleaning Bottles" />
+                <img src="/images/trail-filter-bottle.jpg" alt="Self-Cleaning Bottles" />
               </div>
             </Link>
 
@@ -343,7 +343,7 @@ const HomePage = () => {
                 </span>
               </div>
               <div className="bento-card-media">
-                <img src="/images/pitcher-pure.jpg" alt="Filtration Pitchers" />
+                <img src="/images/pitcher-alabaster.jpg" alt="Filtration Pitchers" />
               </div>
             </Link>
 
@@ -352,7 +352,7 @@ const HomePage = () => {
               className="bento-card bento-card-sm"
             >
               <div className="bento-card-media">
-                <img src="/images/tumbler-travel.jpg" alt="Insulated Drinkware" />
+                <img src="/images/desk-carafe.jpg" alt="Insulated Drinkware" />
               </div>
               <div className="bento-card-info" style={{ paddingTop: '14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -370,7 +370,7 @@ const HomePage = () => {
               className="bento-card bento-card-sm"
             >
               <div className="bento-card-media">
-                <img src="/images/filter-sleeve.svg" alt="Filters & Accessories" />
+                <img src="/images/travel-sleeve.jpg" alt="Filters & Accessories" />
               </div>
               <div className="bento-card-info" style={{ paddingTop: '14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
