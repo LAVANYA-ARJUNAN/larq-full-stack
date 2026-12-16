@@ -55,6 +55,20 @@ const authLimiter = rateLimit({
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Root API status endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    service: 'AERA E-Commerce API',
+    status: 'running',
+    endpoints: {
+      health: '/api/health',
+      products: '/api/products',
+      settings: '/api/settings',
+    },
+  });
+});
+
 // Health check (works even while DB reconnects)
 app.get('/api/health', (req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
